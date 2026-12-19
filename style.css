@@ -757,8 +757,8 @@ p {
 .bento-shot img {
     width: auto;
     height: auto;
-    max-width: min(100%, 270px);
-    max-height: 280px;
+    max-width: min(100%, 380px);
+    max-height: 360px;
     border-radius: 16px;
     border: 1px solid var(--border);
     box-shadow: var(--shadow-md);
