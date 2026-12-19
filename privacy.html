@@ -4,100 +4,141 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datenschutzerklärung – Tonn.</title>
-    <meta name="description" content="Datenschutzerklärung der iOS-App Tonn. – Privacy by Design, keine Tracker, kein Konto.">
+    <meta name="description" content="Datenschutzerklärung der iOS-App Tonn. – Privacy by Design, keine Tracker, kein Konto, lokale Speicherung in SwiftData.">
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0b0a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="assets/app-icon.png">
+    <link rel="apple-touch-icon" href="assets/app-icon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <div class="nav-wrap">
-            <a class="brand" href="index.html">Tonn<span class="brand-dot">.</span></a>
-            <nav>
+            <a class="brand" href="index.html">
+                <img class="brand-icon" src="assets/app-icon.png" alt="" width="30" height="30">
+                <span>Tonn<span class="brand-dot">.</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
                 <a href="index.html">Übersicht</a>
                 <a href="support.html">Support</a>
-                <a class="active" href="privacy.html">Datenschutz</a>
+                <a class="active" href="privacy.html" aria-current="page">Datenschutz</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="hero">
-            <span class="badge">DSGVO &amp; Privacy by Design</span>
-            <h1>Datenschutzerklärung</h1>
-            <p class="lead">
-                Tonn. wurde nach dem Prinzip „Privacy by Design“ entwickelt. Der Schutz deiner Privatsphäre und deiner Daten steht an erster Stelle.
-            </p>
+        <section class="page-hero">
+            <div class="container-narrow">
+                <span class="eyebrow">DSGVO &amp; Privacy by Design</span>
+                <h1>Datenschutzerklärung</h1>
+                <p class="lead">
+                    Tonn. wurde nach dem Prinzip „Privacy by Design“ entwickelt. Der Schutz deiner Privatsphäre und deiner Daten steht an erster Stelle.
+                </p>
+            </div>
         </section>
 
-        <section class="card">
-            <h2>1. Verantwortlicher</h2>
-            <p>
-                <strong>Assad-Abbas Ali</strong><br>
-                E-Mail: <a href="mailto:assadabbas.ali@icloud.com">assadabbas.ali@icloud.com</a>
-                <!-- Optional für § 5 DDG: Hier bei Bedarf Postanschrift ergänzen -->
-            </p>
-        </section>
+        <div class="container-narrow doc-stack">
+            <!-- Kompakte Zusammenfassung -->
+            <section class="doc-card summary-card" aria-label="Datenschutz auf einen Blick">
+                <h2>Auf einen Blick</h2>
+                <p>
+                    Die wichtigsten Punkte zur Datenverarbeitung in Tonn. kurz zusammengefasst:
+                </p>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <strong>100 % lokal auf deinem Gerät</strong>
+                        <span>Alle Termine, Tonnen und Adressprofile liegen lokal in SwiftData – ohne Konto und ohne eigene Server.</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Keine Tracker &amp; keine Werbung</strong>
+                        <span>Kein Tracking-SDK, keine Analyse-Tools und keine Push-Server – Erinnerungen laufen rein lokal über iOS.</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Optionales Wetter ohne GPS</strong>
+                        <span>In Tonn Pro ruft die App Wetter- und 48h Wind-/Frosthinweise über Open-Meteo nur anhand von PLZ &amp; Ort ab (30 Min. Cache).</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Volle Löschkontrolle (Art. 17 DSGVO)</strong>
+                        <span>In-App-Käufe laufen allein über Apple StoreKit. Alle lokalen Daten lassen sich jederzeit in der App oder per Deinstallation löschen.</span>
+                    </div>
+                </div>
+            </section>
 
-        <section class="card">
-            <h2>2. Reine lokale Datenverarbeitung</h2>
-            <ul>
-                <li><strong>Keine Tracker &amp; keine Analyse:</strong> Tonn. bindet keinerlei Analyse-Dienste, Tracking-SDKs oder Werbenetzwerke ein. Dein Nutzungsverhalten wird nicht erfasst.</li>
-                <li><strong>Kein Benutzerkonto:</strong> Für die Nutzung von Tonn. ist kein Account, kein Login und keine Angabe persönlicher Kontaktdaten erforderlich.</li>
-                <li><strong>Termine &amp; Tonnen:</strong> Alle Abfuhrtermine, Einstellungen und Adressprofile werden ausschließlich lokal auf deinem Gerät in einer SwiftData-Datenbank gespeichert und über die geschützte Apple App Group mit den iOS-Widgets geteilt.</li>
-                <li><strong>Lokale Mitteilungen:</strong> Erinnerungen werden vollständig lokal durch das iOS-Betriebssystem verwaltet. Es werden zu keinem Zeitpunkt Push-Server kontaktiert.</li>
-            </ul>
-        </section>
+            <section class="doc-card">
+                <h2>1. Verantwortlicher</h2>
+                <p>
+                    <strong>Assad-Abbas Ali</strong><br>
+                    Postanschrift (§ 5 DDG): <span class="placeholder-tag">[BITTE ERGÄNZEN]</span><br>
+                    E-Mail: <a href="mailto:assadabbas.ali@icloud.com">assadabbas.ali@icloud.com</a>
+                </p>
+            </section>
 
-        <section class="card">
-            <h2>3. Wetterdaten in Tonn Pro (Open-Meteo)</h2>
-            <p>
-                Sofern du <strong>Tonn Pro</strong> nutzt und bei deiner Adresse PLZ und Ort hinterlegt hast, ermittelt iOS (Apple Geocoding) aus dieser Angabe ohne GPS-Ortung die ungefähren geografischen Koordinaten.
-                Diese Koordinaten werden an den Wetterdienst <strong>Open-Meteo</strong> (<a href="https://open-meteo.com" rel="noopener noreferrer">open-meteo.com</a>) übermittelt, um die aktuelle lokale Temperatur sowie Wind- und Frosthinweise für die nächsten 48 Stunden anzuzeigen.
-            </p>
-            <p>
-                Hierbei wird technisch bedingt deine IP-Adresse an Open-Meteo übertragen. Es findet keine Verknüpfung mit deiner Identität und kein Tracking statt.
-            </p>
-        </section>
+            <section class="doc-card">
+                <h2>2. Reine lokale Datenverarbeitung</h2>
+                <ul>
+                    <li><strong>Keine Tracker &amp; keine Analyse:</strong> Tonn. bindet keinerlei Analyse-Dienste, Tracking-SDKs oder Werbenetzwerke ein. Dein Nutzungsverhalten wird nicht erfasst.</li>
+                    <li><strong>Kein Benutzerkonto:</strong> Für die Nutzung von Tonn. ist kein Account, kein Login und keine Angabe persönlicher Kontaktdaten erforderlich.</li>
+                    <li><strong>Termine &amp; Tonnen:</strong> Alle Abfuhrtermine, Einstellungen und Adressprofile werden ausschließlich lokal auf deinem Gerät in einer SwiftData-Datenbank gespeichert und über die geschützte Apple App Group mit den iOS-Widgets geteilt.</li>
+                    <li><strong>Lokale Mitteilungen:</strong> Erinnerungen werden vollständig lokal durch das iOS-Betriebssystem verwaltet. Es werden zu keinem Zeitpunkt Push-Server kontaktiert.</li>
+                </ul>
+            </section>
 
-        <section class="card">
-            <h2>4. In-App-Käufe (Tonn Pro)</h2>
-            <p>
-                Optionale Einmalkäufe („Tonn Pro“) werden ausschließlich über den Apple App Store (StoreKit) abgewickelt.
-                Die App erhält zu keinem Zeitpunkt Einblick in deine Zahlungs- oder Apple-Account-Daten.
-            </p>
-        </section>
+            <section class="doc-card">
+                <h2>3. Wetterdaten in Tonn Pro (Open-Meteo)</h2>
+                <p>
+                    Sofern du <strong>Tonn Pro</strong> nutzt und bei deiner Adresse PLZ und Ort hinterlegt hast, ermittelt iOS (Apple Geocoding) aus dieser Angabe ohne GPS-Ortung die ungefähren geografischen Koordinaten.
+                    Diese Koordinaten werden an den Wetterdienst <strong>Open-Meteo</strong> (<a href="https://open-meteo.com" rel="noopener noreferrer">open-meteo.com</a>) übermittelt, um die aktuelle lokale Temperatur sowie Wind- und Frosthinweise für die nächsten 48 Stunden anzuzeigen.
+                </p>
+                <p>
+                    Die abgerufenen Wetterdaten werden 30 Minuten lokal auf deinem Gerät zwischengespeichert, um unnötige Serveranfragen zu vermeiden.
+                    Beim Abruf wird technisch bedingt deine IP-Adresse an Open-Meteo übertragen. Es findet keine Verknüpfung mit deiner Identität und kein Tracking statt.
+                </p>
+            </section>
 
-        <section class="card">
-            <h2>5. Externe Kalenderquellen</h2>
-            <p>
-                Wenn du eine lokale <code>.ics</code>-Datei importierst, wird diese ausschließlich lokal auf deinem Gerät verarbeitet.
-                Falls eine externe Kalender-URL abgerufen wird, lädt dein Gerät die Datei direkt vom jeweiligen Drittanbieter (z. B. deinem Entsorgungsbetrieb) herunter, wobei technisch bedingt deine IP-Adresse an diesen Server übertragen wird.
-            </p>
-        </section>
+            <section class="doc-card">
+                <h2>4. In-App-Käufe (Tonn Pro)</h2>
+                <p>
+                    Optionale Einmalkäufe („Tonn Pro“) werden ausschließlich über den Apple App Store (StoreKit) abgewickelt.
+                    Die App erhält zu keinem Zeitpunkt Einblick in deine Zahlungs- oder Apple-Account-Daten.
+                </p>
+            </section>
 
-        <section class="card">
-            <h2>6. Recht auf Löschung (Art. 17 DSGVO)</h2>
-            <p>
-                Du hast jederzeit die volle Kontrolle über deine Daten. In der App unter
-                <strong>Einstellungen → Datenpflege → Alle Daten zurücksetzen</strong>
-                kannst du alle gespeicherten Termine, Adressen, Einstellungen und Alarme unwiderruflich von deinem Gerät löschen. Durch Deinstallation der App werden ebenfalls alle lokalen App-Daten entfernt.
-            </p>
-        </section>
+            <section class="doc-card">
+                <h2>5. Externe Kalenderquellen</h2>
+                <p>
+                    Wenn du eine lokale <code>.ics</code>-Datei importierst, wird diese ausschließlich lokal auf deinem Gerät verarbeitet.
+                    Falls eine externe Kalender-URL abgerufen wird, lädt dein Gerät die Datei direkt vom jeweiligen Drittanbieter (z. B. deinem Entsorgungsbetrieb) herunter, wobei technisch bedingt deine IP-Adresse an diesen Server übertragen wird.
+                </p>
+            </section>
 
-        <section class="card">
-            <h2>7. Kontakt bei Datenschutzfragen</h2>
-            <p>
-                Bei Fragen zum Datenschutz erreichst du mich jederzeit per E-Mail unter
-                <a href="mailto:assadabbas.ali@icloud.com">assadabbas.ali@icloud.com</a>.
-            </p>
-        </section>
+            <section class="doc-card">
+                <h2>6. Recht auf Löschung (Art. 17 DSGVO)</h2>
+                <p>
+                    Du hast jederzeit die volle Kontrolle über deine Daten. In der App unter
+                    <strong>Einstellungen → Datenpflege → Alle Daten zurücksetzen</strong>
+                    kannst du alle gespeicherten Termine, Adressen, Einstellungen und Alarme unwiderruflich von deinem Gerät löschen. Durch Deinstallation der App werden ebenfalls alle lokalen App-Daten entfernt.
+                </p>
+            </section>
+
+            <section class="doc-card">
+                <h2>7. Kontakt bei Datenschutzfragen</h2>
+                <p>
+                    Bei Fragen zum Datenschutz erreichst du mich jederzeit per E-Mail unter
+                    <a href="mailto:assadabbas.ali@icloud.com">assadabbas.ali@icloud.com</a>.
+                </p>
+            </section>
+        </div>
     </main>
 
-    <footer>
-        <span>Stand: Dezember 2026 · Tonn.</span>
-        <span>
-            <a href="index.html">Übersicht</a> ·
-            <a href="support.html">Support &amp; Impressum</a>
-        </span>
+    <footer class="site-footer">
+        <div class="footer-wrap">
+            <span>Stand: Dezember 2026 · Tonn.</span>
+            <div class="footer-links">
+                <a href="index.html">Übersicht</a>
+                <a href="support.html">Support &amp; Impressum</a>
+                <a href="privacy.html">Datenschutz</a>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

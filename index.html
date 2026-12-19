@@ -4,15 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tonn. – Dein minimalistischer Müllabfuhr-Kalender für iOS</title>
-    <meta name="description" content="Tonn. erinnert dich zuverlässig an alle Müllabfuhrtermine – mit Home- & Sperrbildschirm-Widgets, ICS-Import, Multi-Adressen und Wetterwarnungen.">
+    <meta name="description" content="Tonn. erinnert dich zuverlässig an alle Müllabfuhrtermine – mit Countdown, ICS-Import, Home- &amp; Sperrbildschirm-Widgets, Wind-/Frosthinweisen und 100 % lokaler Privatsphäre.">
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0b0a" media="(prefers-color-scheme: dark)">
+    <!-- Apple Smart App Banner: Nach App-Store-Release die echte App-ID eintragen und Kommentar entfernen -->
+    <!-- <meta name="apple-itunes-app" content="app-id=0000000000"> -->
+    <link rel="icon" type="image/png" href="assets/app-icon.png">
+    <link rel="apple-touch-icon" href="assets/app-icon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <div class="nav-wrap">
-            <a class="brand" href="index.html">Tonn<span class="brand-dot">.</span></a>
-            <nav>
-                <a class="active" href="index.html">Übersicht</a>
+            <a class="brand" href="index.html">
+                <img class="brand-icon" src="assets/app-icon.png" alt="" width="30" height="30">
+                <span>Tonn<span class="brand-dot">.</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+                <a class="active" href="index.html" aria-current="page">Übersicht</a>
                 <a href="support.html">Support</a>
                 <a href="privacy.html">Datenschutz</a>
             </nav>
@@ -20,53 +29,370 @@
     </header>
 
     <main>
-        <section class="hero">
-            <span class="badge">iOS App · Privacy by Design</span>
-            <h1>Nie wieder die Müllabfuhr verpassen.</h1>
-            <p class="lead">
-                Tonn. ist dein übersichtlicher, schneller und werbefreier Abfallkalender für das iPhone –
-                mit sofortigem Countdown, smartem ICS-Import, Widgets für Home- &amp; Sperrbildschirm und zuverlässigen Erinnerungen.
-            </p>
-            <div class="actions">
-                <a class="btn btn-primary" href="support.html">Hilfe &amp; Support</a>
-                <a class="btn btn-secondary" href="privacy.html">Datenschutzerklärung</a>
+        <!-- Hero -->
+        <section class="hero-landing">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-app-lockup">
+                        <img class="hero-app-icon" src="assets/app-icon.png" alt="App-Icon von Tonn." width="64" height="64">
+                        <div class="hero-app-meta">
+                            <span class="hero-app-name">Tonn<span class="brand-dot">.</span></span>
+                            <span class="hero-app-tag">Für iPhone · iOS · Privacy by Design</span>
+                        </div>
+                    </div>
+
+                    <h1>Nie wieder die Müllabfuhr verpassen.</h1>
+
+                    <p class="hero-lead">
+                        Dein ruhiger, schneller und werbefreier Abfallkalender für das iPhone –
+                        mit sofortigem Countdown, smartem ICS-Import, Widgets für Home- &amp; Sperrbildschirm
+                        und zuverlässigen lokalen Erinnerungen.
+                    </p>
+
+                    <div class="actions">
+                        <!-- Platzhalter-URL: Nach Veröffentlichung durch den echten App-Store-Link ersetzen -->
+                        <a class="btn btn-store" href="https://apps.apple.com/de/app/tonn/id0000000000" rel="noopener noreferrer" aria-label="Tonn. im App Store laden (Platzhalter-Link)">
+                            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+                                <path d="M16.52 12.66c-.03-2.55 2.08-3.78 2.18-3.84-1.19-1.74-3.04-1.97-3.7-2-1.57-.16-3.07.93-3.87.93-.8 0-2.03-.91-3.34-.88-1.72.03-3.3 1-4.18 2.54-1.79 3.1-.46 7.69 1.28 10.2.85 1.23 1.86 2.61 3.19 2.56 1.28-.05 1.77-.83 3.32-.83 1.55 0 1.99.83 3.34.8 1.38-.03 2.25-1.25 3.09-2.48.98-1.43 1.38-2.81 1.4-2.88-.03-.01-2.68-1.03-2.71-4.08ZM14.01 5.05c.71-.86 1.19-2.05 1.06-3.24-1.02.04-2.26.68-2.99 1.54-.65.75-1.23 1.97-1.07 3.13 1.14.09 2.3-.58 3-1.43Z"/>
+                            </svg>
+                            <span class="btn-store-copy">
+                                <span class="btn-store-sub">Laden im</span>
+                                <span class="btn-store-main">App Store</span>
+                            </span>
+                        </a>
+                        <a class="btn btn-secondary" href="#funktionen">Funktionen entdecken</a>
+                    </div>
+
+                    <div class="hero-meta-note">
+                        <span>Kein Konto nötig</span>
+                        <span>·</span>
+                        <span>Werbefrei</span>
+                        <span>·</span>
+                        <span>Optionales Pro-Upgrade ohne Abo</span>
+                    </div>
+                </div>
+
+                <div class="hero-device-stage">
+                    <div class="iphone-frame">
+                        <div class="iphone-screen">
+                            <picture>
+                                <source srcset="assets/hero-screenshot-dark.png" media="(prefers-color-scheme: dark)">
+                                <img src="assets/hero-screenshot.png" alt="iPhone-Screenshot des Tonn.-Dashboards mit Countdown für Restmüll, Gelben Sack, Biotonne, Papiertonne und Windhinweis" width="393" height="852" loading="eager">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="grid">
-            <div class="card">
-                <h3>Dashboard &amp; Jahresplan</h3>
-                <p>Alle nächsten Abholungen auf einen Blick mit Countdown („Heute“, „Morgen“, „in X Tagen“) sowie gefilterter Monatsübersicht.</p>
-            </div>
-            <div class="card">
-                <h3>ICS-Import &amp; Serien</h3>
-                <p>Importiere den Abfallkalender deiner Gemeinde als <code>.ics</code>-Datei mit Vorschau und automatischer Duplikaterkennung oder lege eigene Serien an.</p>
-            </div>
-            <div class="card">
-                <h3>Home- &amp; Sperrbildschirm-Widgets</h3>
-                <p>Behalte die nächsten Leerungen direkt auf dem Home- oder Sperrbildschirm im Blick – inklusive Siri-Kurzbefehl.</p>
-            </div>
-            <div class="card">
-                <h3>Tonn Pro (Einmalkauf)</h3>
-                <p>Kein Abo, keine Werbung: Alle Widget-Größen, individuelle Alarmzeiten pro Tonne, eigene Arten, mehrere Adressen und lokale Wind-/Frosthinweise.</p>
+        <!-- Bento Features -->
+        <section class="page-section" id="funktionen">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Funktionen</span>
+                    <h2>Reduziert aufs Wesentliche. Durchdacht bis ins Detail.</h2>
+                    <p>
+                        Alles, was du im Alltag rund um die Abfuhr brauchst – ohne überladene Menüs,
+                        ohne Werbung und sofort einsatzbereit.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- 1. Countdown & Jahresplan -->
+                    <article class="bento-card span-7">
+                        <div class="bento-head">
+                            <div class="bento-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                                </svg>
+                            </div>
+                            <h3>Countdown &amp; Jahresplan</h3>
+                            <p>
+                                Alle nächsten Abholungen auf einen Blick mit klarem Countdown („Heute“, „Morgen“, „in X Tagen“)
+                                sowie einer sauber gefilterten Monats- und Jahresübersicht.
+                            </p>
+                        </div>
+                        <figure class="bento-shot">
+                            <!-- Screenshot ersetzen: Datei als docs/assets/screenshot-jahresplan.png speichern, Kommentar beim <img> entfernen und den Platzhalter-Block darunter löschen -->
+                            <!-- <img src="assets/screenshot-jahresplan.png" alt="Screenshot von Countdown und Jahresplan in Tonn." loading="lazy"> -->
+                            <div class="shot-placeholder shot-placeholder-tall">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <path d="m21 15-5-5L5 21"/>
+                                </svg>
+                                <span class="placeholder-tag">[SCREENSHOT ERGÄNZEN]</span>
+                                <span class="shot-placeholder-title">Countdown &amp; Jahresplan</span>
+                                <code>assets/screenshot-jahresplan.png</code>
+                            </div>
+                        </figure>
+                    </article>
+
+                    <!-- 2. ICS-Import -->
+                    <article class="bento-card span-5">
+                        <div class="bento-head">
+                            <div class="bento-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <path d="M12 18v-6"/>
+                                    <path d="m9 15 3-3 3 3"/>
+                                </svg>
+                            </div>
+                            <h3>Smarter ICS-Import &amp; Serien</h3>
+                            <p>
+                                Importiere die <code>.ics</code>-Datei deines kommunalen Entsorgers mit interaktiver Vorschau,
+                                automatischer Duplikaterkennung und Alias-Zuordnung – oder lege eigene Serien an.
+                            </p>
+                        </div>
+                        <div class="ics-visual" aria-hidden="true">
+                            <div class="ics-file-row">
+                                <span>abfuhrkalender_2026.ics</span>
+                                <span class="pill pill-accent">Erkannt</span>
+                            </div>
+                            <div class="ics-tags">
+                                <span class="pill pill-soft">Vorschau</span>
+                                <span class="pill pill-soft">Duplikatschutz</span>
+                                <span class="pill pill-soft">Eigene Serien</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. Home- & Sperrbildschirm-Widgets -->
+                    <article class="bento-card span-5">
+                        <div class="bento-head">
+                            <div class="bento-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="8" height="8" rx="2"/>
+                                    <rect x="13" y="3" width="8" height="8" rx="2"/>
+                                    <rect x="3" y="13" width="8" height="8" rx="2"/>
+                                    <rect x="13" y="13" width="8" height="8" rx="2"/>
+                                </svg>
+                            </div>
+                            <h3>Home- &amp; Sperrbildschirm-Widgets</h3>
+                            <p>
+                                Behalte die nächsten Leerungen direkt auf dem Home- oder Sperrbildschirm im Blick –
+                                inklusive Siri-Kurzbefehl für schnelle Abfragen.
+                            </p>
+                        </div>
+                        <figure class="bento-shot">
+                            <!-- Screenshot ersetzen: Datei als docs/assets/screenshot-widgets.png speichern, Kommentar beim <img> entfernen und den Platzhalter-Block darunter löschen -->
+                            <!-- <img src="assets/screenshot-widgets.png" alt="Screenshot der Home- und Sperrbildschirm-Widgets von Tonn." loading="lazy"> -->
+                            <div class="shot-placeholder">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <path d="m21 15-5-5L5 21"/>
+                                </svg>
+                                <span class="placeholder-tag">[SCREENSHOT ERGÄNZEN]</span>
+                                <span class="shot-placeholder-title">Home- &amp; Sperrbildschirm-Widgets</span>
+                                <code>assets/screenshot-widgets.png</code>
+                            </div>
+                        </figure>
+                    </article>
+
+                    <!-- 4. Lokale Privatsphäre -->
+                    <article class="bento-card bento-card-accent span-7">
+                        <div class="bento-head">
+                            <div class="bento-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <h3>100 % lokale Privatsphäre</h3>
+                            <p>
+                                Tonn. benötigt kein Benutzerkonto, enthält keine Werbung und bindet keinerlei
+                                Tracking- oder Analyse-SDKs ein. Alle Termine, Adressen und Einstellungen bleiben
+                                lokal auf deinem Gerät in SwiftData.
+                            </p>
+                        </div>
+                        <div class="chip-grid">
+                            <span class="privacy-chip">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Kein Benutzerkonto
+                            </span>
+                            <span class="privacy-chip">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Keine Tracker &amp; keine Werbung
+                            </span>
+                            <span class="privacy-chip">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Lokale SwiftData-Datenbank
+                            </span>
+                            <span class="privacy-chip">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Lokale iOS-Mitteilungen
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- 5. Wind- & Frosthinweise -->
+                    <article class="bento-card span-12">
+                        <div class="bento-weather-body">
+                            <div class="bento-head">
+                                <div class="bento-icon bento-icon-warn" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                        <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                        <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                                    </svg>
+                                </div>
+                                <h3>Lokale Wind- &amp; Frosthinweise</h3>
+                                <p>
+                                    In Tonn Pro warnt dich die App bis zu 48 Stunden im Voraus vor starkem Wind oder Frost
+                                    (über Open-Meteo anhand von PLZ &amp; Ort – ganz ohne GPS-Ortung), damit leichte Säcke
+                                    nicht wegwehen und Bioabfall nicht festfriert.
+                                </p>
+                            </div>
+                            <figure class="bento-shot">
+                                <!-- Screenshot ersetzen: Datei als docs/assets/screenshot-wetter.png speichern, Kommentar beim <img> entfernen und den Platzhalter-Block darunter löschen -->
+                                <!-- <img src="assets/screenshot-wetter.png" alt="Screenshot der lokalen Wind- und Frosthinweise in Tonn Pro." loading="lazy"> -->
+                                <div class="shot-placeholder">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <path d="m21 15-5-5L5 21"/>
+                                    </svg>
+                                    <span class="placeholder-tag">[SCREENSHOT ERGÄNZEN]</span>
+                                    <span class="shot-placeholder-title">Lokale Wind- &amp; Frosthinweise</span>
+                                    <code>assets/screenshot-wetter.png</code>
+                                </div>
+                            </figure>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <section class="card">
-            <h2>100 % Fokus auf Privatsphäre</h2>
-            <p>
-                Tonn. benötigt kein Benutzerkonto, enthält keine Werbung und nutzt keinerlei Tracking- oder Analyse-SDKs.
-                Deine Termine bleiben lokal auf deinem Gerät.
-            </p>
+        <!-- Free vs. Tonn Pro -->
+        <section class="page-section" id="pro">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Transparente Preise</span>
+                    <h2>Kostenlos starten. Optional einmalig erweitern.</h2>
+                    <p>
+                        Keine versteckten Abos, keine Werbung. Die kostenlose Version deckt den Alltag
+                        bereits zuverlässig ab – und Tonn Pro schaltet alle Extras dauerhaft frei.
+                    </p>
+                </div>
+
+                <div class="compare-grid">
+                    <!-- Kostenlos -->
+                    <article class="tier-card">
+                        <div class="tier-top">
+                            <div>
+                                <h3>Kostenlos</h3>
+                                <div class="tier-price">0 € <small>dauerhaft</small></div>
+                            </div>
+                            <span class="pill pill-soft">Basis</span>
+                        </div>
+                        <p class="tier-desc">
+                            Alles für einen klaren Überblick über deine nächsten Abholtermine.
+                        </p>
+                        <ul class="feature-list">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Dashboard mit Countdown &amp; Jahresplan</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>ICS-Kalenderimport mit Vorschau &amp; Duplikaterkennung</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Zuverlässige lokale Erinnerungen</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Kleines Home-Screen-Widget &amp; Siri-Kurzbefehl</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>100 % werbefrei, ohne Konto und ohne Tracker</span>
+                            </li>
+                        </ul>
+                        <p class="tier-footnote">
+                            Direkt nach dem Download ohne Registrierung nutzbar.
+                        </p>
+                    </article>
+
+                    <!-- Tonn Pro -->
+                    <article class="tier-card tier-card-pro">
+                        <div class="tier-top">
+                            <div>
+                                <h3>Tonn Pro</h3>
+                                <div class="tier-price">Einmalkauf <small>· kein Abo</small></div>
+                            </div>
+                            <span class="pill pill-accent">Einmalig</span>
+                        </div>
+                        <p class="tier-desc">
+                            Einmal freischalten, dauerhaft nutzen – inklusive Apple Familienfreigabe.
+                        </p>
+                        <ul class="feature-list">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Alle Widgets:</strong> Medium, Large &amp; Sperrbildschirm-Widgets</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Mehrere Adressen:</strong> Zuhause, Eltern oder Ferienwohnung getrennt verwalten</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Eigene Arten &amp; Sonderabholungen:</strong> z. B. Sperrmüll, Grünschnitt oder Schadstoffe</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Individuelle Alarmzeiten:</strong> Uhrzeit und Vorabend/Abholtag pro Tonne festlegen</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Lokale Wind- &amp; Frosthinweise:</strong> 48h-Wetterwarnungen ohne GPS</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Apple Familienfreigabe:</strong> einmal kaufen, mit der Familie teilen</span>
+                            </li>
+                        </ul>
+                        <p class="tier-footnote">
+                            Abwicklung sicher über den Apple App Store (StoreKit). Jederzeit wiederherstellbar.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="page-section">
+            <div class="container">
+                <div class="cta-band">
+                    <div>
+                        <h2>Bereit für entspannte Abfuhrtage?</h2>
+                        <p>
+                            Hol dir Tonn. für dein iPhone – oder schau im Support vorbei, wenn du Fragen
+                            zum ICS-Import, zu Widgets oder zu Tonn Pro hast.
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="support.html">Hilfe &amp; FAQ</a>
+                        <a class="btn btn-secondary" href="privacy.html">Datenschutz lesen</a>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <span>© 2026 Assad-Abbas Ali · Tonn.</span>
-        <span>
-            <a href="support.html">Support &amp; Impressum</a> ·
-            <a href="privacy.html">Datenschutz</a>
-        </span>
+    <footer class="site-footer">
+        <div class="footer-wrap">
+            <span>© 2026 Assad-Abbas Ali · Tonn.</span>
+            <div class="footer-links">
+                <a href="index.html">Übersicht</a>
+                <a href="support.html">Support &amp; Impressum</a>
+                <a href="privacy.html">Datenschutz</a>
+            </div>
+        </div>
     </footer>
 </body>
 </html>
